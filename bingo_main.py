@@ -99,3 +99,27 @@ def jouer_bingo():
     tours = 0
     print("=== DÉBUT DE LA PARTIE DE BINGO ===")
     afficher_carte_bingo(ma_grille)
+
+    # Boucle principale du jeu
+    while boulier:
+
+        input("\nAppuyez sur Entrée pour tirer un numéro...")
+
+        numero_tire = boulier.pop()
+        tours += 1
+        print(f"Tour {tours} - Numéro tiré : {numero_tire}")
+
+        if marquer_numero(ma_grille, numero_tire):
+            print(f"Super ! Le {numero_tire} est sur votre grille !")
+            afficher_carte_bingo(ma_grille)
+
+            # On vérifie la victoire uniquement si un numéro vient d'être coché
+            if verifier_carte_bingo(ma_grille):
+                print(f"\nBINGO ! Vous avez gagné en {tours} tours !")
+                break
+        else:
+            print("Ce numéro n'est pas dans votre grille.")
+
+
+if __name__ == "__main__":
+    jouer_bingo()
