@@ -1,125 +1,96 @@
 # - PSEUDOCODE BINGO -
 
 # ********************************************
-# carte_bingo : Fonction qui génère visuellement la carte bingo du joueur.
-# ********************************************
-# Entrées :
-# Sorties :
-# ********************************************
-# --Début--
-#
-#
-# --Fin--
-#
-#
-#
-# ********************************************
-# tirage_chiffre : Fonction qui tire un chiffre et vérifie si elle est dans la carte du joueur.
+# creer_carte : Fonction qui génère une grille de bingo 5x5 avec des nombres uniques aléatoires et une case FREE au centre.
+# afficher_grille : Fonction qui affiche la grille de bingo formattée dans la console avec l'entête BINGO.
+# verifier_victoire : Fonction qui vérifie si une ligne, une colonne ou une diagonale est complétée avec des X ou FREE.
+# jeu_principal : Boucle principale qui gère le tirage des numéros, la mise à jour de la carte et la fin de partie.
 # ************** Variables *******************
-# Entrées : chiffre_choisi (float), liste_actuelle (ls)
-# Sorties : liste_actuelle (ls)
+# carte : Grille de bingo du joueur (ls)
+# deja_tires : Liste des numéros déjà pigés (ls)
+# gagne : Indique si le joueur a complété un bingo (bool)
+# tours : Compteur du nombre de numéros tirés (int)
+# num : Numéro aléatoire pigé à chaque tour (int)
+# trouve : Indique si le numéro pigé est présent sur la carte (bool)
 # ********************************************
-# --Début--
-#
-# --Fin--
-#
-#
-# ********************************************
-# vérification_carte : Fonction qui vérifie si la combinaison de chiffres gagne.
-# ************** Variables *******************
-# Entrées :
-# Sorties :
-# ********************************************
-# --Début--
-#
-# --Fin--
-#
-#
-# ********************************************
-# Programme Principal
-# ************** Variables *******************
-# Entrées : nom (str), prenom (str), Nb_essais (int), score (float), chiffre_choisi (int) liste_actuelle (ls
-# Intermédiaires :
-# Sorties :
-# ********************************************
-# --Début--
-#
-#
-# --Fin--
 
 import random
 
-def creer_carte_bingo():
-    nombres = random.sample(range(1, 76), 25)
-    grille = [nombres[i * 5:(i + 1) * 5] for i in range(5)]
+# creer la carte
+def creer_carte():
+    grille = []
+    numeros_utilises = []
+    for i in range(5):
+        ligne = []
+        for j in range(5):
+            nb = random.randint(1, 75)
+            while nb in numeros_utilises:
+                nb = random.randint(1, 75)
+            numeros_utilises.append(nb)
+            ligne.append(nb)
+        grille.append(ligne)
     grille[2][2] = "FREE"
     return grille
 
-def afficher_carte_bingo(grille):
-    print("\n  B    I    N    G    O")
-    print("-" * 25)
+def afficher_grille(grille):
+    print("B    I    N    G    O")
     for ligne in grille:
-        # Formate chaque élément sur 4 caractères pour aligner les colonnes
-        print(" ".join(f"{str(case):^4}" for case in ligne))
-    print("-" * 25)
+        texte = ""
+        for case in ligne:
+            if len(str(case)) == 1:
+                texte += str(case) + "    "
+            elif len(str(case)) == 2:
+                texte += str(case) + "   "
+            else:
+                texte += str(case) + " "
+        print(texte)
 
-def marquer_numero(grille, numero):
+def verifier_victoire(grille):
+    # lignes
+    for i in range(5):
+        if grille[i][0] in ["X", "FREE"] and grille[i][1] in ["X", "FREE"] and grille[i][2] in ["X", "FREE"] and grille[i][3] in ["X", "FREE"] and grille[i][4] in ["X", "FREE"]:
+            return True
+    # colonnes
+    for j in range(5):
+        if grille[0][j] in ["X", "FREE"] and grille[1][j] in ["X", "FREE"] and grille[2][j] in ["X", "FREE"] and grille[3][j] in ["X", "FREE"] and grille[4][j] in ["X", "FREE"]:
+            return True
+    # diagonales
+    if grille[0][0] in ["X", "FREE"] and grille[1][1] in ["X", "FREE"] and grille[3][3] in ["X", "FREE"] and grille[4][4] in ["X", "FREE"]:
+        return True
+    if grille[0][4] in ["X", "FREE"] and grille[1][3] in ["X", "FREE"] and grille[3][1] in ["X", "FREE"] and grille[4][0] in ["X", "FREE"]:
+        return True
+    return False
+
+# jeu principal
+carte = creer_carte()
+deja_tires = []
+gagne = False
+tours = 0
+
+print("Bienvenue au Bingo!")
+afficher_grille(carte)
+
+while gagne == False:
+    input("Appuie sur Enter pour piger un nombre...")
+    num = random.randint(1, 75)
+    while num in deja_tires:
+        num = random.randint(1, 75)
+    deja_tires.append(num)
+    tours += 1
+    print("Le numero est:", num)
+
+    trouve = False
     for i in range(5):
         for j in range(5):
-            if grille[i][j] == numero:
-                grille[i][j] = "X"
-                return True
-    return False
+            if carte[i][j] == num:
+                carte[i][j] = "X"
+                trouve = True
 
-def verifier_carte_bingo(grille):
-    symboles_valides = ("X", "FREE")
-
-    # Vérifier les lignes et les colonnes
-    for i in range(5):
-        if all(case in symboles_valides for case in grille[i]):
-            return True
-        if all(grille[ligne][i] in symboles_valides for ligne in range(5)):
-            return True
-
-    # Vérifier les deux diagonales
-    if all(grille[i][i] in symboles_valides for i in range(5)):
-        return True
-    if all(grille[i][4 - i] in symboles_valides for i in range(5)):
-        return True
-
-    return False
-
-def jouer_bingo():
-    ma_grille = creer_carte_bingo()
-
-    # Crée un boulier avec les nombres de 1 à 75 mélangés
-    boulier = list(range(1, 76))
-    random.shuffle(boulier)
-
-    tours = 0
-    print("=== DÉBUT DE LA PARTIE DE BINGO ===")
-    afficher_carte_bingo(ma_grille)
-
-    # Boucle principale du jeu
-    while boulier:
-
-        input("\nAppuyez sur Entrée pour tirer un numéro...")
-
-        numero_tire = boulier.pop()
-        tours += 1
-        print(f"Tour {tours} - Numéro tiré : {numero_tire}")
-
-        if marquer_numero(ma_grille, numero_tire):
-            print(f"Super ! Le {numero_tire} est sur votre grille !")
-            afficher_carte_bingo(ma_grille)
-
-            # On vérifie la victoire uniquement si un numéro vient d'être coché
-            if verifier_carte_bingo(ma_grille):
-                print(f"\nBINGO ! Vous avez gagné en {tours} tours !")
-                break
-        else:
-            print("Ce numéro n'est pas dans votre grille.")
-
-
-if __name__ == "__main__":
-    jouer_bingo()
+    if trouve == True:
+        print("Tu l'as!")
+        afficher_grille(carte)
+        if verifier_victoire(carte) == True:
+            print("BINGO!! T'as gagne en", tours, "tours!")
+            gagne = True
+    else:
+        print("Pas sur ta carte...")
