@@ -62,7 +62,6 @@ def verifier_victoire(grille):
     return False
 
 # jeu principal
-# jeu principal
 if __name__ == "__main__":
 
     carte = creer_carte()
