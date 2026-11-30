@@ -62,35 +62,38 @@ def verifier_victoire(grille):
     return False
 
 # jeu principal
-carte = creer_carte()
-deja_tires = []
-gagne = False
-tours = 0
+# jeu principal
+if __name__ == "__main__":
 
-print("Bienvenue au Bingo!")
-afficher_grille(carte)
+    carte = creer_carte()
+    deja_tires = []
+    gagne = False
+    tours = 0
 
-while gagne == False:
-    input("Appuie sur Enter pour piger un nombre...")
-    num = random.randint(1, 75)
-    while num in deja_tires:
+    print("Bienvenue au Bingo!")
+    afficher_grille(carte)
+
+    while gagne == False:
+        input("Appuie sur Enter pour piger un nombre...")
         num = random.randint(1, 75)
-    deja_tires.append(num)
-    tours += 1
-    print("Le numero est:", num)
+        while num in deja_tires:
+            num = random.randint(1, 75)
+        deja_tires.append(num)
+        tours += 1
+        print("Le numero est:", num)
 
-    trouve = False
-    for i in range(5):
-        for j in range(5):
-            if carte[i][j] == num:
-                carte[i][j] = "X"
-                trouve = True
+        trouve = False
+        for i in range(5):
+            for j in range(5):
+                if carte[i][j] == num:
+                    carte[i][j] = "X"
+                    trouve = True
 
-    if trouve == True:
-        print("Tu l'as!")
-        afficher_grille(carte)
-        if verifier_victoire(carte) == True:
-            print("BINGO!! T'as gagne en", tours, "tours!")
-            gagne = True
-    else:
-        print("Pas sur ta carte...")
+        if trouve == True:
+            print("Tu l'as!")
+            afficher_grille(carte)
+            if verifier_victoire(carte) == True:
+                print("BINGO!! T'as gagne en", tours, "tours!")
+                gagne = True
+        else:
+            print("Pas sur ta carte...")
