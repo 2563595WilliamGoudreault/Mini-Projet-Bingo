@@ -18,12 +18,16 @@ import random
 
 # creer la carte
 def creer_carte():
-    grille = []
+    """
+    Fonction qui génère une grille de bingo 5x5 avec des nombres uniques aléatoires et une case FREE au centre.
+    :return:
+    """
+    grille = [] # https://projets420.gitbook.io/notes-de-cours/les-collections-de-donnees/les-listes
     numeros_utilises = []
     for i in range(5):
         ligne = []
         for j in range(5):
-            nb = random.randint(1, 75)
+            nb = random.randint(1, 75) # https://projets420.gitbook.io/notes-de-cours/exercices-introductifs/exercices-datetime-math-et-random
             while nb in numeros_utilises:
                 nb = random.randint(1, 75)
             numeros_utilises.append(nb)
@@ -33,6 +37,11 @@ def creer_carte():
     return grille
 
 def afficher_grille(grille):
+    """
+    Fonction qui affiche la grille de bingo formattée dans la console avec l'entête BINGO.
+    :param grille: Retour
+    :return:
+    """
     print("B    I    N    G    O")
     for ligne in grille:
         texte = ""
@@ -46,6 +55,11 @@ def afficher_grille(grille):
         print(texte)
 
 def verifier_victoire(grille):
+    """
+    Fonction qui vérifie si une ligne, une colonne ou une diagonale est complétée avec des X ou FREE.
+    :param grille:
+    :return:
+    """
     # lignes
     for i in range(5):
         if grille[i][0] in ["X", "FREE"] and grille[i][1] in ["X", "FREE"] and grille[i][2] in ["X", "FREE"] and grille[i][3] in ["X", "FREE"] and grille[i][4] in ["X", "FREE"]:
